@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}{{ t.veneers.title }} · {{ t.brand }}{% endblock %}
+
+{% block content %}
+<section class="library-hero">
+    <div>
+        <p class="eyebrow reveal">{{ t.veneers.eyebrow }}</p>
+        <h1 class="display-title reveal">{{ t.veneers.title }}</h1>
+        <p class="section-lead reveal">{{ t.veneers.lead }}</p>
+    </div>
+    <div class="library-stat reveal">
+        <strong>{{ veneers|length }}</strong>
+        <span>{{ t.veneers.materials }}</span>
+    </div>
+</section>
+
+<section class="library-section" data-gallery>
+    <div class="library-toolbar">
+        <div class="filter-chips" role="group" aria-label="{{ t.veneers.all }}">
+            <button class="is-active" type="button" data-filter="all">{{ t.veneers.all }}</button>
+            {% for item in categories %}
+                <button type="button" data-filter="{{ item.id }}">{{ item.label }}</button>
+            {% endfor %}
+        </div>
+        <label class="search-box">
+            <span class="visually-hidden">{{ t.veneers.search }}</span>
+            <input type="search" placeholder="{{ t.veneers.search }}" data-gallery-search autocomplete="off">
+            <span aria-hidden="true">⌕</span>
+        </label>
+    </div>
+    <div class="gallery-meta">
+        <span>{{ t.veneers.showing }} <strong data-gallery-count>{{ veneers|length }}</strong> {{ t.veneers.materials }}</span>
+        <span>{{ t.veneers.technical }}</span>
+    </div>
+    <div class="veneer-gallery">
+        {% for item in veneers %}
+            <article class="veneer-card" id="{{ item.id }}" data-gallery-item data-category="{{ item.category }}" data-search="{{ item.name|lower }} {{ item.code|lower }} {{ item.category_label|lower }}">
+                <button class="veneer-image" type="button" data-lightbox data-lightbox-image-src="{{ url_for('static', filename=item.image) }}" data-lightbox-title="{{ item.name }}" data-lightbox-kicker="{{ item.category_label }}" data-lightbox-caption="{{ item.code }} · {{ t.brand_en }}">
+                    <img src="{{ url_for('static', filename=item.image) }}" alt="{{ item.name }}" loading="lazy">
+                </button>
+                <div class="veneer-copy">
+                    <div>
+                        <p>{{ item.category_label }}</p>
+                        <h2>{{ item.name }}</h2>
+                    </div>
+                    <a href="{{ url_for('contact_page', lang=lang, product=item.name) }}" aria-label="{{ t.misc.inquiry_this }}">↗</a>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+    <p class="gallery-empty" data-gallery-empty hidden>{{ t.veneers.empty }}</p>
+</section>
+
+<section class="sample-note">
+    <span>COLOR / MATERIAL</span>
+    <div>
+        <h2>{{ t.veneers.sample_note }}</h2>
+        <p>{{ t.veneers.sample_note_body }}</p>
+    </div>
+    <a class="button button-gold" href="{{ url_for('contact_page', lang=lang, product=t.veneers.sample_note) }}">{{ t.inquiry }}</a>
+</section>
+{% endblock %}

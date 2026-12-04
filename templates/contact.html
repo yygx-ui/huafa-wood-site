@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}{{ t.contact.title }} · {{ t.brand }}{% endblock %}
+
+{% block content %}
+<section class="contact-hero section">
+    <div>
+        <p class="eyebrow reveal">{{ t.contact.eyebrow }}</p>
+        <h1 class="display-title reveal">{{ t.contact.title }}</h1>
+        <p class="section-lead reveal">{{ t.contact.lead }}</p>
+    </div>
+    <div class="contact-direct reveal">
+        <a href="{{ contact.whatsapp_href }}" target="_blank" rel="noopener">
+            <span>{{ t.contact.whatsapp }}</span>
+            <strong>{{ contact.whatsapp }}</strong>
+        </a>
+        <a href="mailto:{{ contact.email }}">
+            <span>{{ t.contact.email }}</span>
+            <strong>{{ contact.email }}</strong>
+        </a>
+        <div>
+            <span>{{ t.contact.address }}</span>
+            <strong>{{ address }}</strong>
+        </div>
+    </div>
+</section>
+
+<section class="contact-main">
+    <div class="inquiry-wrap" id="inquiry">
+        <div class="inquiry-intro">
+            <span>PROJECT / ENQUIRY</span>
+            <h2>{{ t.contact.form_title }}</h2>
+            <p>{{ t.contact.lead }}</p>
+        </div>
+        <form class="inquiry-form" method="post" action="{{ url_for('contact_page', lang=lang) }}#inquiry">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <div class="form-row">
+                <label>
+                    <span>{{ t.contact.name }} *</span>
+                    <input name="name" required maxlength="100" autocomplete="name">
+                </label>
+                <label>
+                    <span>{{ t.contact.company }}</span>
+                    <input name="company" maxlength="160" autocomplete="organization">
+                </label>
+            </div>
+            <div class="form-row">
+                <label>
+                    <span>{{ t.contact.contact_info }} *</span>
+                    <input name="contact_info" required maxlength="160" autocomplete="email">
+                </label>
+                <label>
+                    <span>{{ t.contact.product }}</span>
+                    <input name="product" maxlength="180" value="{{ preselected }}" placeholder="{{ t.contact.product_placeholder }}">
+                </label>
+            </div>
+            <label>
+                <span>{{ t.contact.message }} *</span>
+                <textarea name="message" required maxlength="4000" rows="6" placeholder="{{ t.contact.message_placeholder }}"></textarea>
+            </label>
+            <div class="form-submit">
+                <p>{{ t.contact.privacy }}</p>
+                <button class="button button-dark" type="submit">{{ t.contact.submit }} <span>→</span></button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<section class="contact-secondary">
+    <div class="qr-block">
+        <div class="whatsapp-direct-card">
+            <p>{{ t.contact.whatsapp }}</p>
+            <a href="{{ contact.whatsapp_href }}" target="_blank" rel="noopener">{{ contact.whatsapp }} ↗</a>
+        </div>
+        <div>
+            <img src="{{ url_for('static', filename='images/qr-wechat.jpg') }}" alt="{{ t.contact.wechat }}" loading="lazy" decoding="async">
+            <p>{{ t.contact.wechat }}</p>
+        </div>
+    </div>
+    <div class="catalog-block">
+        <p class="eyebrow">{{ t.contact.catalog_title }}</p>
+        <a href="{{ url_for('static', filename='catalogs/HUAMU-Door-Catalogue-2026.pdf') }}" target="_blank" rel="noopener"><span>{{ t.catalogs.door }}</span><b>PDF ↗</b></a>
+        <a href="{{ url_for('static', filename='catalogs/HUAMU-Veneer-Catalogue-2026.pdf') }}" target="_blank" rel="noopener"><span>{{ t.catalogs.veneer }}</span><b>PDF ↗</b></a>
+        <a href="{{ url_for('static', filename='catalogs/HUAMU-English-Catalogue-2027.pdf') }}" target="_blank" rel="noopener"><span>{{ t.catalogs.english }}</span><b>PDF ↗</b></a>
+    </div>
+</section>
+{% endblock %}

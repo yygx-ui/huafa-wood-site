@@ -1,0 +1,182 @@
+{% extends "base.html" %}
+{% block title %}{{ t.brand }} · {{ t.brand_en }} | {{ t.brand_line }}{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <img class="hero-image" src="{{ url_for('static', filename='images/hero-walnut.jpg') }}" alt="" fetchpriority="high" decoding="async">
+    <div class="hero-wash"></div>
+    <div class="hero-content">
+        <p class="eyebrow eyebrow-light reveal">{{ t.home.eyebrow }}</p>
+        <h1 class="hero-title reveal">
+            <span>{{ t.home.title_1 }}</span>
+            <em>{{ t.home.title_2 }}</em>
+        </h1>
+        <p class="hero-lead reveal">{{ t.home.lead }}</p>
+        <div class="hero-actions reveal">
+            <a class="button button-gold" href="{{ url_for('collection', lang=lang, category='doors') }}">{{ t.home.primary_cta }}</a>
+            <a class="text-link text-link-light" href="{{ url_for('contact_page', lang=lang) }}">{{ t.home.secondary_cta }} <span>↗</span></a>
+        </div>
+    </div>
+    <div class="hero-index">
+        <span>NO. 3106C</span>
+        <span>WALNUT VENEER</span>
+        <span>{{ t.home.scroll }}</span>
+    </div>
+    <a class="hero-scroll" href="#introduction" aria-label="{{ t.home.scroll }}"><span></span></a>
+</section>
+
+<div class="proof-strip">
+    <span>ENF / E0</span>
+    <span>30-60 MIN FIRE OPTION</span>
+    <span>100% SOLID SPRUCE CORE</span>
+    <span>OEM / PROJECT SUPPLY</span>
+</div>
+
+<section class="section intro-section" id="introduction">
+    <div class="section-number reveal">01 / {{ t.home.intro_eyebrow }}</div>
+    <div class="intro-grid">
+        <h2 class="display-title reveal">{{ t.home.intro_title }}</h2>
+        <div class="intro-copy reveal">
+            <p>{{ t.home.intro_body }}</p>
+            <a class="line-link" href="{{ url_for('craft', lang=lang) }}">{{ t.learn_more }} <span>→</span></a>
+        </div>
+    </div>
+    <div class="intro-image-wrap reveal">
+        <img src="{{ url_for('static', filename='images/board-stack.jpg') }}" alt="{{ t.collections.veneers.title }}" loading="lazy" decoding="async">
+        <div class="image-note">
+            <span>01</span>
+            <p>{% if lang == 'zh' %}实木基芯，真实木皮表面。{% else %}Solid fir core with an honest veneer surface.{% endif %}</p>
+        </div>
+    </div>
+</section>
+
+<section class="section collections-section">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow reveal">{{ t.home.collections_eyebrow }}</p>
+            <h2 class="display-title reveal">{{ t.home.collections_title }}</h2>
+        </div>
+        <p class="section-lead reveal">{{ t.home.collections_body }}</p>
+    </div>
+    <div class="collection-grid">
+        {% for item in collections %}
+            <a class="collection-card collection-{{ item.id }} reveal" href="{% if item.id == 'veneers' %}{{ url_for('veneers', lang=lang) }}{% else %}{{ item.href }}{% endif %}">
+                <div class="collection-media">
+                    <img src="{{ url_for('static', filename=item.image) }}" alt="{{ item.title }}" loading="lazy" decoding="async">
+                    <span class="card-index">0{{ loop.index }}</span>
+                    <span class="card-arrow">↗</span>
+                </div>
+                <div class="collection-card-copy">
+                    <p>{{ item.label }}</p>
+                    <h3>{{ item.title }}</h3>
+                    <span>{{ item.accent }}</span>
+                </div>
+            </a>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section product-section">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow reveal">{{ t.home.featured_eyebrow }}</p>
+            <h2 class="display-title reveal">{{ t.home.featured_title }}</h2>
+        </div>
+        <div class="section-heading-aside reveal">
+            <p class="section-lead">{{ t.home.featured_body }}</p>
+            <a class="line-link" href="{{ url_for('collection', lang=lang, category='doors') }}">{{ t.view_all }} <span>→</span></a>
+        </div>
+    </div>
+    <div class="product-grid">
+        {% for product in door_products %}
+            <article class="product-card reveal">
+                <a class="product-media" href="{{ url_for('contact_page', lang=lang, product=product.name_text ~ ' · ' ~ product.model) }}">
+                    <img src="{{ url_for('static', filename=product.image) }}" alt="{{ product.name_text }}" loading="lazy" decoding="async">
+                    <span class="product-model">{{ product.model }}</span>
+                </a>
+                <div class="product-copy">
+                    <div class="product-heading">
+                        <h3>{{ product.name_text }}</h3>
+                        <span>{{ product.model }}</span>
+                    </div>
+                    <p>{{ product.description_text }}</p>
+                    <div class="tag-row">
+                        {% for tag in product.tags_text %}<span>{{ tag }}</span>{% endfor %}
+                    </div>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="veneer-feature">
+    <div class="veneer-feature-copy">
+        <p class="eyebrow eyebrow-light reveal">{{ t.home.finish_eyebrow }}</p>
+        <h2 class="display-title display-title-light reveal">{{ t.home.finish_title }}</h2>
+        <p class="section-lead section-lead-light reveal">{{ t.home.finish_body }}</p>
+        <a class="button button-outline-light reveal" href="{{ url_for('veneers', lang=lang) }}">{{ t.home.finish_cta }}</a>
+    </div>
+    <div class="finish-track-wrap reveal">
+        <div class="finish-track">
+            {% for finish in finish_products %}
+                <a href="{{ url_for('veneers', lang=lang) }}#{{ finish.id }}" class="finish-tile">
+                    <img src="{{ url_for('static', filename=finish.image) }}" alt="{{ finish.name }}" loading="lazy" decoding="async">
+                    <span>{{ finish.name }}</span>
+                </a>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section capability-section">
+    <div class="capability-image reveal">
+        <img src="{{ url_for('static', filename='images/structural-options.jpg') }}" alt="" loading="lazy" decoding="async">
+        <p>{% if lang == 'zh' %}门体结构与填充方案{% else %}Door construction and core options{% endif %}</p>
+    </div>
+    <div class="capability-copy">
+        <p class="eyebrow reveal">{{ t.home.capability_eyebrow }}</p>
+        <h2 class="display-title reveal">{{ t.home.capability_title }}</h2>
+        <p class="section-lead reveal">{{ t.home.capability_body }}</p>
+        <div class="capability-list">
+            {% for number, title, body in capabilities %}
+                <div class="capability-item reveal">
+                    <span>{{ number }}</span>
+                    <div>
+                        <h3>{{ title }}</h3>
+                        <p>{{ body }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section process-section">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow reveal">{{ t.home.process_eyebrow }}</p>
+            <h2 class="display-title reveal">{{ t.home.process_title }}</h2>
+        </div>
+    </div>
+    <ol class="process-list">
+        {% for number, pair in process.items() %}
+            <li class="reveal">
+                <span>0{{ number }}</span>
+                <h3>{{ pair[0] }}</h3>
+                <p>{{ pair[1] }}</p>
+            </li>
+        {% endfor %}
+    </ol>
+</section>
+
+<section class="closing-cta">
+    <img src="{{ url_for('static', filename='images/project-door.jpg') }}" alt="" loading="lazy" decoding="async">
+    <div class="closing-cta-wash"></div>
+    <div class="closing-cta-copy">
+        <p class="eyebrow eyebrow-light reveal">{{ t.home.cta_eyebrow }}</p>
+        <h2 class="display-title display-title-light reveal">{{ t.home.cta_title }}</h2>
+        <p class="section-lead section-lead-light reveal">{{ t.home.cta_body }}</p>
+        <a class="button button-gold reveal" href="{{ url_for('contact_page', lang=lang) }}">{{ t.home.cta_button }}</a>
+    </div>
+</section>
+{% endblock %}

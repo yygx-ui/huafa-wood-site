@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% block title %}{{ collection.title }} · {{ t.brand }}{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <img src="{{ url_for('static', filename=collection.image) }}" alt="">
+    <div class="page-hero-wash"></div>
+    <div class="page-hero-copy">
+        <p class="eyebrow eyebrow-light reveal">{{ collection.label }}</p>
+        <h1 class="display-title display-title-light reveal">{{ collection.title }}</h1>
+        <p class="section-lead section-lead-light reveal">{{ collection.lead }}</p>
+    </div>
+    <span class="page-hero-code">{{ collection.accent }}</span>
+</section>
+
+<section class="section collection-products">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow reveal">{{ t.misc.details }}</p>
+            <h2 class="display-title reveal">{% if category == 'doors' %}{{ t.doors.options_title }}{% else %}{{ t.hardware.spec_title }}{% endif %}</h2>
+        </div>
+        <p class="section-lead reveal">{% if category == 'doors' %}{{ t.doors.lead }}{% else %}{{ t.hardware.spec_body }}{% endif %}</p>
+    </div>
+    <div class="product-grid product-grid-wide">
+        {% for product in products %}
+            <article class="product-card reveal">
+                <button class="product-media product-media-button" type="button" data-lightbox data-lightbox-image-src="{{ url_for('static', filename=product.image) }}" data-lightbox-title="{{ product.name_text }}" data-lightbox-kicker="{{ t.misc.model }} {{ product.model }}" data-lightbox-caption="{{ product.description_text }}">
+                    <img src="{{ url_for('static', filename=product.image) }}" alt="{{ product.name_text }}" loading="lazy" decoding="async">
+                    <span class="product-model">{{ product.model }}</span>
+                </button>
+                <div class="product-copy">
+                    <div class="product-heading">
+                        <h3>{{ product.name_text }}</h3>
+                        <span>{{ product.model }}</span>
+                    </div>
+                    <p>{{ product.description_text }}</p>
+                    <div class="product-bottom">
+                        <div class="tag-row">
+                            {% for tag in product.tags_text %}<span>{{ tag }}</span>{% endfor %}
+                        </div>
+                        <a class="small-arrow-link" href="{{ url_for('contact_page', lang=lang, product=product.name_text ~ ' · ' ~ product.model) }}" aria-label="{{ t.misc.inquiry_this }}">↗</a>
+                    </div>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+
+{% if category == 'doors' %}
+<section class="door-options">
+    <div class="option-list">
+        <div class="option-row reveal">
+            <span>{{ t.doors.door_types }}</span>
+            <p>{{ t.doors.door_types_value }}</p>
+        </div>
+        <div class="option-row reveal">
+            <span>{{ t.doors.fillings }}</span>
+            <p>{{ t.doors.fillings_value }}</p>
+        </div>
+        <div class="option-row reveal">
+            <span>{{ t.doors.finish }}</span>
+            <p>{{ t.doors.finish_value }}</p>
+        </div>
+        <div class="option-row reveal">
+            <span>{{ t.doors.performance }}</span>
+            <p>{{ t.doors.performance_value }}</p>
+        </div>
+    </div>
+</section>
+
+<section class="section lookbook-section">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow reveal">{{ t.misc.lookbook }}</p>
+            <h2 class="display-title reveal">{{ t.doors.lookbook_title }}</h2>
+        </div>
+        <p class="section-lead reveal">{{ t.doors.lookbook_lead }}</p>
+    </div>
+    <div class="lookbook-grid">
+        {% for image, number in lookbook %}
+            <button class="lookbook-card reveal" type="button" data-lightbox data-lightbox-image-src="{{ url_for('static', filename=image) }}" data-lightbox-title="{{ t.doors.lookbook_title }} {{ number }}" data-lightbox-kicker="{{ t.brand_en }} / 2026" data-lightbox-caption="{{ t.doors.lead }}">
+                <img src="{{ url_for('static', filename=image) }}" alt="{{ t.doors.lookbook_title }} {{ number }}" loading="lazy">
+                <span>{{ number }}</span>
+            </button>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<section class="inline-cta">
+    <p class="eyebrow">{{ t.home.cta_eyebrow }}</p>
+    <h2 class="display-title">{{ t.home.cta_title }}</h2>
+    <a class="button button-dark" href="{{ url_for('contact_page', lang=lang) }}">{{ t.inquiry }}</a>
+</section>
+{% endblock %}

@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}{{ t.craft.title }} · {{ t.brand }}{% endblock %}
+
+{% block content %}
+<section class="craft-hero">
+    <img src="{{ url_for('static', filename='images/project-door.jpg') }}" alt="">
+    <div class="page-hero-wash"></div>
+    <div class="page-hero-copy">
+        <p class="eyebrow eyebrow-light reveal">{{ t.craft.eyebrow }}</p>
+        <h1 class="display-title display-title-light reveal">{{ t.craft.title }}</h1>
+        <p class="section-lead section-lead-light reveal">{{ t.craft.lead }}</p>
+    </div>
+</section>
+
+<section class="section craft-grid-section">
+    <div class="craft-grid">
+        {% set craft_items = [
+            (t.craft.material_title, t.craft.material_body),
+            (t.craft.core_title, t.craft.core_body),
+            (t.craft.performance_title, t.craft.performance_body),
+            (t.craft.eco_title, t.craft.eco_body)
+        ] %}
+        {% for title, body in craft_items %}
+            <article class="craft-card reveal">
+                <span>0{{ loop.index }}</span>
+                <h2>{{ title }}</h2>
+                <p>{{ body }}</p>
+            </article>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="craft-image-band">
+    <div class="craft-image reveal">
+        <img src="{{ url_for('static', filename='images/door-detail.jpg') }}" alt="" loading="lazy" decoding="async">
+    </div>
+    <div class="craft-quote">
+        <p class="eyebrow reveal">MATERIAL / DETAIL</p>
+        <blockquote class="reveal">{% if lang == 'zh' %}“细节不是装饰，<br>而是材料被正确使用的结果。”{% else %}“Detail is not decoration.<br>It is the result of using material well.”{% endif %}</blockquote>
+    </div>
+</section>
+
+<section class="section process-section craft-process">
+    <div class="section-heading">
+        <div>
+            <p class="eyebrow reveal">{{ t.home.process_eyebrow }}</p>
+            <h2 class="display-title reveal">{{ t.home.process_title }}</h2>
+        </div>
+    </div>
+    <ol class="process-list">
+        {% for number, pair in process.items() %}
+            <li class="reveal">
+                <span>0{{ number }}</span>
+                <h3>{{ pair[0] }}</h3>
+                <p>{{ pair[1] }}</p>
+            </li>
+        {% endfor %}
+    </ol>
+</section>
+
+<section class="inline-cta">
+    <p class="eyebrow">{{ t.home.cta_eyebrow }}</p>
+    <h2 class="display-title">{{ t.home.cta_title }}</h2>
+    <a class="button button-dark" href="{{ url_for('contact_page', lang=lang) }}">{{ t.inquiry }}</a>
+</section>
+{% endblock %}

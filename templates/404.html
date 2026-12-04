@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}404 · {{ t.brand }}{% endblock %}
+{% block content %}
+<section class="not-found">
+    <span>404</span>
+    <h1 class="display-title">{% if lang == 'zh' %}这一页没有找到。{% else %}This page could not be found.{% endif %}</h1>
+    <a class="button button-dark" href="{{ url_for('home', lang=lang) }}">{{ t.misc.back }}</a>
+</section>
+{% endblock %}
