@@ -256,9 +256,9 @@ def extract_veneers() -> None:
 def copy_catalogues() -> None:
     CATALOG_DIR.mkdir(parents=True, exist_ok=True)
     copies = {
-        ENGLISH_PDF: CATALOG_DIR / "HUAMU-English-Catalogue-2027.pdf",
-        DOOR_PDF: CATALOG_DIR / "HUAMU-Door-Catalogue-2026.pdf",
-        VENEER_PDF: CATALOG_DIR / "HUAMU-Veneer-Catalogue-2026.pdf",
+        ENGLISH_PDF: CATALOG_DIR / "HUAFA-English-Catalogue-2027.pdf",
+        DOOR_PDF: CATALOG_DIR / "HUAFA-Door-Catalogue-2026.pdf",
+        VENEER_PDF: CATALOG_DIR / "HUAFA-Veneer-Catalogue-2026.pdf",
     }
     for source, target in copies.items():
         if target.exists():

@@ -1,4 +1,4 @@
-# HUAMU INDUSTRIAL / HUAFA WOOD 双语独立站
+# 华发木业 / HUAFA WOOD 双语独立站
 
 Flask-based bilingual company website built from the supplied 2026-2027 catalogues.
 

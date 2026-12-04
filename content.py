@@ -11,7 +11,7 @@ TEXT = {
     "zh": {
         "lang_name": "中文",
         "other_lang_name": "EN",
-        "brand": "华木实业",
+        "brand": "华发木业",
         "brand_mark": "HF",
         "brand_en": "HUAFA WOOD",
         "brand_line": "木饰面 · 无漆木门 · 五金配套",
@@ -64,7 +64,7 @@ TEXT = {
             "cta_eyebrow": "开启新项目",
             "cta_title": "让下一个空间，拥有木的温度。",
             "cta_body": "告诉我们项目类型、数量与期望风格，我们会提供对应的材料与结构建议。",
-            "cta_button": "与华木实业联系",
+            "cta_button": "与华发木业联系",
         },
         "collections": {
             "doors": {
@@ -143,7 +143,7 @@ TEXT = {
             },
         },
         "contact": {
-            "eyebrow": "联系华木实业",
+            "eyebrow": "联系华发木业",
             "title": "把想法交给我们，一起落到细节。",
             "lead": "产品选型、项目报价或图册资料，请留下需求。我们会在工作日内与您联系。",
             "whatsapp": "WhatsApp",
@@ -188,9 +188,9 @@ TEXT = {
     "en": {
         "lang_name": "English",
         "other_lang_name": "中文",
-        "brand": "HUAMU INDUSTRIAL",
+        "brand": "HUAFA WOOD",
         "brand_mark": "HF",
-        "brand_en": "HUAFA WOOD",
+        "brand_en": "INTERIOR WOODWORK",
         "brand_line": "VENEER · INTERIOR DOORS · HARDWARE",
         "nav": {
             "home": "Home",

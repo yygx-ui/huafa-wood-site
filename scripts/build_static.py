@@ -73,8 +73,8 @@ def build() -> None:
 <meta charset="utf-8">
 <meta http-equiv="refresh" content="0; url=zh/">
 <link rel="canonical" href="zh/">
-<title>HUAMU INDUSTRIAL</title>
-<a href="zh/">华木实业</a>
+<title>HUAFA WOOD · 华发木业</title>
+<a href="zh/">华发木业</a>
 """,
         encoding="utf-8",
     )

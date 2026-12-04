@@ -47,9 +47,9 @@ class SiteTests(unittest.TestCase):
     def test_bilingual_identity_is_present(self):
         chinese = self.client.get("/zh/").get_data(as_text=True)
         english = self.client.get("/en/").get_data(as_text=True)
-        self.assertIn("华木实业", chinese)
+        self.assertIn("华发木业", chinese)
         self.assertIn("HUAFA WOOD", chinese)
-        self.assertIn("HUAMU INDUSTRIAL", english)
+        self.assertIn("INTERIOR WOODWORK", english)
         self.assertIn("HUAFA WOOD", english)
         self.assertIn("+86 182 7963 5251", chinese)
         self.assertIn("Y1103359493@hotmail.com", english)

@@ -121,7 +121,7 @@ if (document.body.dataset.static === "true" && inquiryForm) {
         const lines =
             language === "zh-CN"
                 ? [
-                      "华木实业项目询价",
+                      "华发木业项目询价",
                       `称呼：${values.get("name") || ""}`,
                       `公司 / 项目：${values.get("company") || ""}`,
                       `联系方式：${values.get("contact_info") || ""}`,
@@ -129,7 +129,7 @@ if (document.body.dataset.static === "true" && inquiryForm) {
                       `项目需求：${values.get("message") || ""}`,
                   ]
                 : [
-                      "HUAMU INDUSTRIAL project enquiry",
+                      "HUAFA WOOD project enquiry",
                       `Name: ${values.get("name") || ""}`,
                       `Company / project: ${values.get("company") || ""}`,
                       `Contact: ${values.get("contact_info") || ""}`,

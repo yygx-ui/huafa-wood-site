@@ -14,19 +14,19 @@ SOURCE_DIR = Path(
 CATALOGUES = [
     (
         SOURCE_DIR / "英语参展图册.pdf",
-        CATALOG_DIR / "HUAMU-English-Catalogue-2027.pdf",
+        CATALOG_DIR / "HUAFA-English-Catalogue-2027.pdf",
         1500,
         76,
     ),
     (
         SOURCE_DIR / "华发木业2026木门图册1.pdf",
-        CATALOG_DIR / "HUAMU-Door-Catalogue-2026.pdf",
+        CATALOG_DIR / "HUAFA-Door-Catalogue-2026.pdf",
         2400,
         74,
     ),
     (
         SOURCE_DIR / "华发木皮图册2026.pdf",
-        CATALOG_DIR / "HUAMU-Veneer-Catalogue-2026.pdf",
+        CATALOG_DIR / "HUAFA-Veneer-Catalogue-2026.pdf",
         1050,
         72,
     ),
@@ -52,8 +52,8 @@ def optimize(source: Path, target: Path, width: int, quality: int) -> None:
     target_doc.set_metadata(
         {
             "title": target.stem.replace("-", " "),
-            "creator": "HUAMU INDUSTRIAL",
-            "producer": "HUAMU web catalogue",
+            "creator": "HUAFA WOOD",
+            "producer": "HUAFA WOOD web catalogue",
         }
     )
     temporary = target.with_suffix(".web.pdf")
